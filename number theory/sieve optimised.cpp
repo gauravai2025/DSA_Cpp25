@@ -11,7 +11,7 @@ using namespace std;
         for(int i=2;i<=sqr;i++){
             
             if(prime[i]){
-            for(int j=i*i;j<=n;j=j+i ){
+            for(int j=i*i;j<=n;j=j+=2*i){
                 prime[j]=false;
             }
 

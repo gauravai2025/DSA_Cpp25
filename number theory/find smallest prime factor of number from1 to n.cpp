@@ -8,21 +8,23 @@ int main()
     cin>>n;
 
     vector<int>smallest_prime_factor(n+1,0);
-    smallest_prime_factor[1]=1;
 
-   for(int i = 2; i <= n; i++){
-        if(smallest_prime_factor[i] == 0) { // i is a prime number
-            for(int j = i; j <= n; j += i){
-                if(smallest_prime_factor[j] == 0)
-                    smallest_prime_factor[j] = i;
+    for(int i=1;i<=n;i++){
+    smallest_prime_factor[i]=i; 
+    }
+
+   for(int i = 2;i*i<= n;i++){
+        if(smallest_prime_factor[i] ==i) { // i is a prime number
+            for(int j = i*i; j <= n; j += i){
+            if(smallest_prime_factor[j] ==j)
+            smallest_prime_factor[j] = i;
             }
         }
     }
 
     for(int i=1;i<=n;i++){
-        cout<<smallest_prime_factor[i]<<" ";
+    cout<<"smallest_prime_factor: "<<i<<" is : ";
+    cout<<smallest_prime_factor[i]<<endl;
     }
-
- 
     return 0;
 }
