@@ -22,14 +22,12 @@ using namespace std;
          }
      }
 
-
      
 int main() {
 
 int vertex,edges;
 cin>>vertex>>edges;
 map<int,vector<int>>adj;
-
 
 while(edges--){
 	int u,v;
@@ -48,7 +46,6 @@ while(edges--){
          ans++;
      } 
     }
-
     cout<<ans<<endl;
 
 return 0;

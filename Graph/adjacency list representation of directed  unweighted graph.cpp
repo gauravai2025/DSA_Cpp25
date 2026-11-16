@@ -1,6 +1,6 @@
 #include<bits/stdc++.h>
 using namespace std;
- 
+
 int main()
 {
 
@@ -12,22 +12,19 @@ vector<vector<int>>graph(vertices); // 2D vector of size vertices with all eleme
 cout<<"Enter the  edges: \n";
 
 for(int i=0;i<edges;i++){
-    int u,v;
-    cin>>u>>v;
-    graph[u].push_back(v);
+int u,v;
+cin>>u>>v;
+graph[u].push_back(v);
 }
 
 // print the adjacency list
 
 for(int i=0;i<vertices;i++){
-    cout<<i<<" :";
-    for(int j=0;j<graph[i].size();j++){
-        cout<<graph[i][j]<<" ";
-    }
-    cout<<endl;
+cout<<i<<" :";
+for(int j=0;j<graph[i].size();j++){
+cout<<graph[i][j]<<" ";
 }
- 
- 
- 
-    return 0;
+cout<<endl;
+}
+return 0;
 }

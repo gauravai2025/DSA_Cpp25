@@ -1,92 +1,71 @@
-#include<bits/stdc++.h>
+
+#include <bits/stdc++.h>
 using namespace std;
 
-void topodfs(vector<vector<pair<int,int>>>&adj, stack<int>&st,int src,vector<int>&visited
-){
-    visited[src]=1;
-    
-    for(auto nbr:adj[src]){
-      if(!visited[nbr.first])
-      topodfs(adj,st,nbr.first,visited);
+int main() {
+    int v, e;
+    cin >> v >> e;
+
+    vector<vector<int>> adj(v + 1);
+    vector<int> indegree(v + 1, 0);
+
+    for (int i = 0; i < e; i++) {
+        int a, b;
+        cin >> a >> b;
+        adj[a].push_back(b);
+        indegree[b]++;
     }
-    
-    st.push(src);
 
+    queue<int> q;
+
+    for (int i = 1; i <= v; i++) {
+        if (indegree[i] == 0)
+            q.push(i);
     }
 
-void longestPath(int V, int E, vector<vector<int>>& edges,int src){
+    vector<int> dist(v + 1, -1);
+    vector<int> parent(v + 1, -1);
 
-        // creating adjacency list
-        
-        vector<vector<pair<int,int>>>adj(V);
-        
-        for(int i=0;i<E;i++){
-            int u=edges[i][0];
-            int v=edges[i][1];
-            int wt=edges[i][2];
-            adj[u].push_back({v,-wt}); // negative weight
+    dist[1] = 1;
+
+    while (!q.empty()) {
+        int node = q.front();
+        q.pop();
+
+        for (int child : adj[node]) {
+            if (dist[node] != -1 && dist[node] + 1 > dist[child]) {
+                dist[child] = dist[node] + 1;
+                parent[child] = node;
+            }
+
+            indegree[child]--;
+
+            if (indegree[child] == 0)
+                q.push(child);
         }
-        
-    vector<int>visited(V,0);
-    stack<int>st;
-    
-    for(int i=0;i<V;i++){
-      if(!visited[i])    
-        topodfs(adj,st,i,visited);
     }
-    
-    vector<long long int>dist(V,LONG_MAX);
-    
-    // update distance
-    dist[src]=0;
-    
-    while(!st.empty()){
-     int src=st.top();
-     
-     if(dist[src]!=LONG_MAX){
-        
-     for(auto nbr:adj[src]){
-     if(dist[nbr.first]>dist[src]+nbr.second)
-       dist[nbr.first]=dist[src]+nbr.second;
-     
+
+    if (dist[v] == -1) {
+        cout << "IMPOSSIBLE\n";
+        return 0;
     }
-    
-     }
-     
-     st.pop();
+
+    cout << dist[v] << "\n";
+
+    vector<int> path;
+    int node = v;
+
+    while (node != -1) {
+        path.push_back(node);
+        node = parent[node];
     }
-    
-     for(int i=0;i<V;i++){
-         if(dist[i]==LONG_MAX)
-         dist[i]=-1;
-     }
 
-     cout<<"longest path from 0 to all vertices\n";
-     
-    for(auto ele:dist){
-        cout<<-ele<<" ";
+    reverse(path.begin(), path.end());
 
-     }
+    for (int city : path)
+        cout << city << " ";
 
-     }
+    cout << "\n";
 
-int main()
-{
-
-int vertex,edges;
-cin>>vertex>>edges;
-
-vector<vector<int>>graph(edges,vector<int>(3));
-
-
-for(int i=0;i<edges;i++){
-    int u,v,wt;
-    cin>>u>>v>>wt;
-    graph[i][0]=u;
-    graph[i][1]=v;
-    graph[i][2]=wt; 
-}
-
-longestPath(vertex,edges,graph,1);
- return 0;
+    return 0;
 }
