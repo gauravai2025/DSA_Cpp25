@@ -7,7 +7,6 @@ class Stack
 public:
     // Default constructor.
     Stack() {
-        
     }
 
     // Pushes 'x' into the stack. Returns true if it gets pushed into the stack, and false otherwise.

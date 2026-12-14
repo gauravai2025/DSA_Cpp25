@@ -9,14 +9,15 @@
 
 
 
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 // #include<ext/pb_ds/assoc_container.hpp>
 // #include<ext/pb_ds/tree_policy.hpp>
 
 using namespace std;
 using namespace chrono;
 // using namespace __gnu_pbds;
-
+ios_base::sync_with_stdio(false);
+cin.tie(NULL);
 #pragma GCC optimize("O3,unroll-loops")
 #pragma GCC target("avx2,bmi,bmi2,lzcnt,popcnt")
 
@@ -386,8 +387,7 @@ ll getRandomNumber(ll l, ll r)
     return uniform_int_distribution<ll>(l, r)(rng);
 }
 
-
-// void bfs(int source)
+// void bfs(int source,vector<vector<int>>&adj,vector<int>&vis)
 // {
 //     queue < int > q;
 //     q.push(source);
@@ -395,39 +395,37 @@ ll getRandomNumber(ll l, ll r)
 
 //     while (!q.empty())
 //     {
-//         int curr_v = q.front();
+//         int curr=q.front();
 //         q.pop();
 
-//         for(int child : g[curr_v]){
+//         for(int child : adj[curr]){
 
 //             if(!vis[child]){
 
 //                 q.push(child);
 //                 vis[child] = 1;
-//                 level[child] = level[curr_v]+1;
 
 //             }
 //         }
 //     } 
 // }
 
-// void dfs(int vertex)
+// void dfs(int vertex,vector<vector<int>>&adj,vector<int>&vis)
 // {
-   
+
 //     vis[vertex] = true;
-    
-//     for(int child : g[vertex])
+
+//     for(int child :adj[vertex])
 //     {
-        
+
 
 //         if(vis[child]) continue;
 
-//         dfs(child);
-       
-//     }
-  
-// }
+//         dfs(child,adj,vis);
 
+//     }
+
+// }
 
 ll derangement(ll n){
 
