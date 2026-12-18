@@ -5,13 +5,14 @@ void dfs(vector<vector<int>>&adj,int src,vector<int>&visited,int par){
    cout<<src<<" ";
 
    visited[src]=1;
+   bool leaf=1;
 
    for(int child:adj[src]){
+   leaf=0; 
     if(!visited[child])
     dfs(adj,child,visited,src);
    }
-   
-   if(par!=-1)
+   if(!leaf)
    cout<<par<<" ";
 }
  

@@ -21,7 +21,7 @@ cout<<ob2.b<<endl;
 unkonwn<float> ob3; // data type of b is float creating object of class unkonwn
 ob3.b=5.7;
 cout<<ob3.b<<endl;
-    return 0;
+return 0;
     // all object are of same class but data type of b is different
  //   property of class is same but data type of property is different
 }

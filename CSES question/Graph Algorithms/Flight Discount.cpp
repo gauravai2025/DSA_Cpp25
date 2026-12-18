@@ -37,7 +37,6 @@ continue;
 if(state==1 && wtcurr!=dist[node].second)
 continue;
 
-
 for(auto child:adj[node]){
 int v=child.first;
 ll wt=child.second;

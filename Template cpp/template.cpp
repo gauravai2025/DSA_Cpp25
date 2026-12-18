@@ -4,11 +4,7 @@
 //          🌎 
 //     卐 🚩ॐ 🚩卐
 
-
 // "The only way to do great work is to love what you do. If you haven't found it yet, keep looking. Don't settle." ~ 𝓖𝓪𝓾𝓻𝓪𝓿
-
-
-
 #include<bits/stdc++.h>
 // #include<ext/pb_ds/assoc_container.hpp>
 // #include<ext/pb_ds/tree_policy.hpp>
